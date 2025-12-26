@@ -1,0 +1,651 @@
+/* Основные стили */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #0a1a4a 0%, #1a2f7a 30%, #2d46b9 70%, #3d5af1 100%);
+    color: #1a237e;
+    overflow-x: hidden;
+}
+
+/* Контейнер */
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    padding: 20px;
+}
+
+/* Окно задания - мягкий нежный фон */
+.task-window {
+    width: 400px;
+    height: 400px;
+    background: 
+        linear-gradient(145deg, #f5fbff 0%, #e8f2ff 100%),
+        radial-gradient(circle at 20% 80%, rgba(120, 160, 255, 0.05) 0%, transparent 50%),
+        radial-gradient(circle at 80% 20%, rgba(120, 160, 255, 0.05) 0%, transparent 50%);
+    border-radius: 22px;
+    box-shadow: 
+        0 12px 35px rgba(12, 36, 97, 0.2),
+        0 0 0 1px rgba(255, 255, 255, 0.8) inset,
+        0 0 30px rgba(255, 255, 255, 0.5) inset;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    padding: 20px;
+    box-sizing: border-box;
+    position: relative;
+    border: 1px solid rgba(255, 255, 255, 0.9);
+}
+
+/* Легкий мерцающий эффект на окне */
+.task-window::after {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 50%;
+    height: 100%;
+    background: linear-gradient(90deg, 
+        transparent 0%, 
+        rgba(255, 255, 255, 0.2) 50%, 
+        transparent 100%);
+    animation: gentleShine 6s infinite ease-in-out;
+    pointer-events: none;
+}
+
+@keyframes gentleShine {
+    0%, 100% { left: -100%; }
+    50% { left: 150%; }
+}
+
+/* Секция ввода */
+.input-section {
+    display: flex;
+    gap: 14px;
+    width: 400px;
+}
+
+/* Поле ввода */
+#answer-input {
+    flex: 1;
+    padding: 18px 22px;
+    border: 2px solid #a0b8ff;
+    border-radius: 14px;
+    font-size: 17px;
+    box-sizing: border-box;
+    background: linear-gradient(145deg, #ffffff, #f5fbff);
+    color: #1a237e;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 4px 12px rgba(26, 35, 126, 0.1),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    letter-spacing: 0.3px;
+}
+
+#answer-input:focus {
+    outline: none;
+    border-color: #7986cb;
+    box-shadow: 
+        0 0 0 3px rgba(120, 134, 203, 0.25),
+        0 6px 20px rgba(26, 35, 126, 0.15),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    background: white;
+    transform: translateY(-1px);
+}
+
+#answer-input::placeholder {
+    color: #7986cb;
+    opacity: 0.8;
+    font-weight: normal;
+}
+
+/* Кнопка проверки - ФИКСИРОВАННЫЙ РАЗМЕР */
+#submit-button {
+    padding: 18px 36px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #5c6bc0, #3f51b5);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 6px 20px rgba(63, 81, 181, 0.3),
+        0 2px 4px rgba(255, 255, 255, 0.2) inset;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    white-space: nowrap;
+    flex-shrink: 0; /* Не сжимается */
+    text-align: center;
+}
+
+#submit-button:hover {
+    background: linear-gradient(145deg, #3f51b5, #303f9f);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 25px rgba(63, 81, 181, 0.4),
+        0 2px 4px rgba(255, 255, 255, 0.3) inset;
+}
+
+#submit-button:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 3px 10px rgba(63, 81, 181, 0.3),
+        0 1px 2px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Кнопка "Начать квест" - такой же стиль */
+#start-quest-button {
+    padding: 18px 36px;
+    border: none;
+    border-radius: 14px;
+    background: linear-gradient(145deg, #5c6bc0, #3f51b5);
+    color: white;
+    font-size: 17px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    box-shadow: 
+        0 6px 20px rgba(63, 81, 181, 0.3),
+        0 2px 4px rgba(255, 255, 255, 0.2) inset;
+    letter-spacing: 0.5px;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.2);
+    position: relative;
+    overflow: hidden;
+    width: 140px; /* ФИКСИРОВАННАЯ ШИРИНА */
+    flex-shrink: 0;
+    text-align: center;
+}
+
+/* Эффект блеска на кнопках */
+#submit-button::after,
+#start-quest-button::after {
+    content: "";
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(
+        to right,
+        rgba(255, 255, 255, 0) 0%,
+        rgba(255, 255, 255, 0.1) 50%,
+        rgba(255, 255, 255, 0) 100%
+    );
+    transform: rotate(30deg);
+    transition: all 0.6s;
+    opacity: 0;
+}
+
+#submit-button:hover::after,
+#start-quest-button:hover::after {
+    opacity: 1;
+    left: 150%;
+}
+
+#submit-button:hover,
+#start-quest-button:hover {
+    background: linear-gradient(145deg, #3f51b5, #303f9f);
+    transform: translateY(-2px);
+    box-shadow: 
+        0 8px 25px rgba(63, 81, 181, 0.4),
+        0 2px 4px rgba(255, 255, 255, 0.3) inset;
+}
+
+#submit-button:active,
+#start-quest-button:active {
+    transform: translateY(0);
+    box-shadow: 
+        0 3px 10px rgba(63, 81, 181, 0.3),
+        0 1px 2px rgba(255, 255, 255, 0.2) inset;
+}
+
+/* Выпадающий список */
+#nickname-select {
+    flex-grow: 1;
+    padding: 18px 22px;
+    border: 2px solid #a0b8ff;
+    border-radius: 14px;
+    font-size: 17px;
+    background: linear-gradient(145deg, #ffffff, #f5fbff);
+    color: #d7d8df;
+    cursor: pointer;
+    box-sizing: border-box;
+    transition: all 0.3s ease;
+    box-shadow: 
+        0 4px 12px rgba(206, 206, 213, 0.1),
+        inset 0 2px 4px rgba(255, 255, 255, 0.8);
+    font-weight: 500;
+    appearance: none;
+    background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%233f51b5'%3e%3cpath d='M7 10l5 5 5-5z'/%3e%3c/svg%3e");
+    background-repeat: no-repeat;
+    background-position: right 20px center;
+    background-size: 20px;
+    padding-right: 50px;
+}
+
+#nickname-select:focus {
+    outline: none;
+    border-color: #7986cb;
+    box-shadow: 
+        0 0 0 3px rgba(120, 134, 203, 0.25),
+        0 6px 20px rgba(26, 35, 126, 0.15),
+        inset 0 2px 4px rgba(255, 255, 255, 0.9);
+    background: white;
+}
+
+#nickname-select option {
+    background-color: white;
+    color: #1a237e;
+    padding: 12px;
+    font-size: 16px;
+}
+
+/* Отображение ника */
+#nickname-display {
+    font-size: 15px;
+    color: #c5cae9;
+    margin-bottom: -12px;
+    align-self: flex-start;
+    padding-left: 12px;
+    font-weight: 500;
+    letter-spacing: 0.5px;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+    background: rgba(26, 35, 126, 0.2);
+    padding: 8px 16px;
+    border-radius: 20px;
+    backdrop-filter: blur(5px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+/* Скрытые элементы */
+.hidden {
+    display: none;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+/* Сообщения об ошибках */
+#error-message {
+    color: #ff8a80;
+    margin-top: 12px;
+    text-align: center;
+    font-weight: 500;
+    background: linear-gradient(145deg, rgba(255, 255, 255, 0.1), rgba(255, 255, 255, 0.05));
+    padding: 12px 24px;
+    border-radius: 12px;
+    border-left: 4px solid #ff8a80;
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+    width: 100%;
+    max-width: 400px;
+    box-sizing: border-box;
+}
+
+/* Текст внутри task-window */
+.task-window p {
+    color: #1a237e;
+    line-height: 1.7;
+    text-align: center;
+    padding: 35px;
+    font-size: 19px;
+    font-weight: 500;
+    background: rgba(255, 255, 255, 0.7);
+    border-radius: 16px;
+    backdrop-filter: blur(5px);
+    margin: 0;
+    text-shadow: 0 1px 3px rgba(255, 255, 255, 0.8);
+    border: 1px solid rgba(255, 255, 255, 0.4);
+    box-shadow: 0 4px 15px rgba(26, 35, 126, 0.1);
+}
+
+/* Изображения внутри task-window */
+.task-window img {
+    max-width: 100%;
+    max-height: 100%;
+    width: auto;
+    height: auto;
+    object-fit: contain;
+    border-radius: 12px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* Снежинки на заднем фоне */
+body::before {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 15% 25%, rgba(255, 255, 255, 0.08) 1px, transparent 2px),
+        radial-gradient(circle at 85% 75%, rgba(255, 255, 255, 0.08) 1px, transparent 2px),
+        radial-gradient(circle at 50% 40%, rgba(255, 255, 255, 0.05) 1px, transparent 2px),
+        radial-gradient(circle at 30% 70%, rgba(255, 255, 255, 0.05) 1px, transparent 2px);
+    background-size: 250px 250px, 180px 180px, 220px 220px, 200px 200px;
+    pointer-events: none;
+    z-index: -1;
+    opacity: 0.6;
+    animation: snowDrift 60s infinite linear;
+}
+
+@keyframes snowDrift {
+    0% { transform: translateY(0) translateX(0); }
+    100% { transform: translateY(-250px) translateX(100px); }
+}
+
+/* Анимация тряски для ошибок */
+@keyframes gentleShake {
+    0%, 100% { transform: translateX(0); }
+    15% { transform: translateX(-8px); }
+    30% { transform: translateX(8px); }
+    45% { transform: translateX(-6px); }
+    60% { transform: translateX(6px); }
+    75% { transform: translateX(-3px); }
+    90% { transform: translateX(3px); }
+}
+
+.shake {
+    animation: gentleShake 0.7s ease-in-out;
+}
+
+/* Адаптивность для мобильных */
+@media (max-width: 768px) {
+    .container {
+        padding: 10px;
+        gap: 20px;
+        width: 100%;
+    }
+    
+    .task-window {
+        width: 90vw; /* 90% ширины экрана */
+        height: 90vw; /* Квадрат */
+        max-width: 350px;
+        max-height: 350px;
+        padding: 15px;
+    }
+    
+    .input-section {
+        width: 90vw;
+        max-width: 350px;
+        flex-direction: column; /* На маленьких - вертикально */
+        gap: 10px;
+    }
+    
+    #answer-input,
+    #submit-button,
+    #nickname-select,
+    #start-quest-button {
+        width: 100% !important;
+        padding: 16px;
+        font-size: 16px;
+    }
+    
+    #submit-button {
+        width: 100% !important;
+    }
+    
+    /* Для spy задания на мобильных */
+    #spy-select {
+        width: 100% !important;
+    }
+    
+    /* Текст на мобильных */
+    .task-window p,
+    .info-content,
+    .color-number .big-number {
+        font-size: 16px !important;
+        padding: 20px !important;
+    }
+    
+    .color-number .big-number {
+        font-size: 80px !important;
+    }
+    
+    /* Отображение ника */
+    #nickname-display {
+        font-size: 13px;
+        padding: 6px 12px;
+        margin-bottom: -8px;
+    }
+}
+
+/* Для очень маленьких экранов */
+@media (max-width: 360px) {
+    .task-window {
+        width: 95vw;
+        height: 95vw;
+    }
+    
+    .input-section {
+        width: 95vw;
+    }
+    
+    .task-window p,
+    .info-content {
+        font-size: 15px !important;
+        padding: 15px !important;
+    }
+}
+
+/* Эффект новогодних огоньков */
+@keyframes twinkle {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+body::after {
+    content: "";
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-image: 
+        radial-gradient(circle at 10% 10%, #ff4081 0px, transparent 1px),
+        radial-gradient(circle at 90% 90%, #00e5ff 0px, transparent 1px),
+        radial-gradient(circle at 20% 80%, #76ff03 0px, transparent 1px),
+        radial-gradient(circle at 80% 20%, #ff9100 0px, transparent 1px);
+    background-size: 200px 200px;
+    pointer-events: none;
+    z-index: -2;
+    opacity: 0;
+    animation: twinkle 4s infinite;
+    filter: blur(1px);
+}
+/* Убираем синюю обводку */
+#nickname-select:focus {
+    outline: none;
+}
+
+/* Стили для финальной страницы */
+.congratulations {
+    text-align: center;
+    padding: 20px;
+}
+
+.congratulations h1 {
+    color: #1a237e;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+.congratulations p {
+    color: #1a237e;
+    font-size: 20px;
+    line-height: 1.6;
+    margin: 15px 0;
+}
+
+/* Стили для инфо-контента */
+.info-content {
+    padding: 40px;
+    text-align: center;
+    font-size: 19px;
+    color: #1a237e;
+    line-height: 1.6;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Стили для цифры с цветом */
+.color-number-container {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px;
+    box-sizing: border-box;
+}
+
+.big-number {
+    font-size: 120px;
+    font-weight: bold;
+    margin-bottom: 30px;
+    text-shadow: 0 0 20px rgba(0,0,0,0.2);
+}
+
+.number-text {
+    font-size: 18px;
+    color: #1a237e;
+    text-align: center;
+    line-height: 1.5;
+}
+
+/* Стили для обычного текста в task-window */
+.task-window p {
+    padding: 40px;
+    text-align: center;
+    font-size: 19px;
+    color: #1a237e;
+    line-height: 1.6;
+    margin: 0;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* Простой фикс для кнопки */
+.input-section {
+    display: flex;
+    gap: 14px;
+    width: 400px;
+    justify-content: space-between;
+}
+
+#answer-input {
+    flex: 1;
+    min-width: none;
+    margin-right: 10px;
+}
+
+#submit-button {
+    width: 140px;
+    flex-shrink: 0;
+}
+
+/* Когда поле ввода скрыто */
+.input-section.hide-input #answer-input {
+    display: none;
+}
+
+.input-section.hide-input #submit-button {
+    width: 100%;
+}
+.task-window p,
+.info-content {
+    padding: 40px;
+    text-align: center;
+    font-size: 19px;
+    color: #1a237e;
+    line-height: 1.6;
+    width: 100%;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    margin: 0;
+}
+
+.color-number {
+    width: 100%;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.big-number {
+    font-size: 120px;
+    font-weight: bold;
+    margin-bottom: 30px;
+}
+/* Увеличиваем область клика для touch */
+#submit-button,
+#start-quest-button,
+#nickname-select option {
+    min-height: 44px; /* Минимальная высота для touch */
+}
+
+/* Убираем синее выделение при тапе на мобильных */
+input, button, select {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Улучшаем скролл на iOS */
+.task-window {
+    -webkit-overflow-scrolling: touch;
+}
+
+@media (max-width: 768px) {
+    #spy-select {
+        font-size: 18px !important; /* Крупнее для touch */
+        padding: 20px !important;
+    }
+    
+    #spy-select option {
+        padding: 15px !important;
+        font-size: 18px !important;
+    }
+}
+
+.task-window img {
+    max-width: 100% !important;
+    max-height: 100% !important;
+    object-fit: contain !important;
+}
+
+@media (max-width: 768px) {
+    .congratulations h1 {
+        font-size: 24px !important;
+    }
+    
+    .congratulations p {
+        font-size: 16px !important;
+        padding: 0 10px;
+    }
+}
